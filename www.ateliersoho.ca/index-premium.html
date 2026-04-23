@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atelier Soho — Custom Cabinetry &amp; Architectural Millwork</title>
+  <meta name="description" content="Atelier Soho designs and builds made-to-measure millwork for residential and commercial spaces in Montréal and beyond." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5F0EB;
+      --cream-dark: #E8E0D8;
+      --charcoal: #1A1A1A;
+      --warm-white: #FDFCFA;
+      --stone: #6B6560;
+      --accent: #8B7355;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --header-h: 4.5rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-h);
+    }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--charcoal);
+      background: var(--cream);
+      overflow-x: hidden;
+      cursor: none;
+    }
+    @media (pointer: coarse) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none !important; }
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--charcoal); }
+
+    /* Scroll progress */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 2000;
+      background: linear-gradient(90deg, var(--accent), #C4A882);
+      pointer-events: none;
+      transition: width 0.05s linear;
+    }
+
+    /* Page load veil */
+    #page-veil {
+      position: fixed;
+      inset: 0;
+      background: var(--charcoal);
+      z-index: 3000;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.9s var(--ease-out);
+    }
+    #page-veil.is-hidden { opacity: 0; }
+
+    /* Custom cursor */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 2500;
+      mix-blend-mode: difference;
+    }
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: #fff;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform;
+    }
+    .cursor-ring {
+      width: 40px;
+      height: 40px;
+      margin: -20px 0 0 -20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.85);
+      transform: translate3d(-100px, -100px, 0) scale(1);
+      will-change: transform;
+      transition: border-color 0.3s ease, transform 0.15s var(--ease-out);
+    }
+    body.is-magnetic .cursor-ring {
+      transform: translate3d(var(--rx), var(--ry), 0) scale(1.35);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    /* Header */
+    header.site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      z-index: 1000;
+      background: rgba(253, 252, 250, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26, 26, 26, 0.06);
+      transition: transform 0.45s var(--ease-out), background 0.3s ease;
+    }
+    header.site-header.is-scrolled {
+      background: rgba(245, 240, 235, 0.95);
+    }
+    header.site-header.nav-hidden {
+      transform: translateY(-110%);
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+
+    nav.primary-nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    nav.primary-nav a {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--charcoal);
+      text-decoration: none;
+      position: relative;
+    }
+    nav.primary-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.35s var(--ease-out);
+    }
+    nav.primary-nav a:hover::after { width: 100%; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.95rem 1.75rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, background 0.3s ease;
+    }
+    .btn-primary {
+      background: var(--charcoal);
+      color: var(--cream);
+      box-shadow: 0 12px 40px rgba(26,26,26,0.18);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 50px rgba(26,26,26,0.22);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(245,240,235,0.45);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile nav */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+      padding: 0;
+      z-index: 1002;
+    }
+    .menu-toggle span {
+      display: block;
+      height: 1.5px;
+      width: 26px;
+      background: var(--charcoal);
+      transition: transform 0.4s var(--ease-out), opacity 0.3s ease;
+    }
+    body.menu-open .menu-toggle span:nth-child(1) { transform: translateY(4.25px) rotate(45deg); }
+    body.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+    body.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-4.25px) rotate(-45deg); }
+
+    .mobile-panel {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(100%, 380px);
+      background: var(--warm-white);
+      transform: translateX(100%);
+      transition: transform 0.55s var(--ease-out);
+      z-index: 1001;
+      padding: 6rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-shadow: -20px 0 60px rgba(0,0,0,0.08);
+    }
+    body.menu-open .mobile-panel { transform: translateX(0); }
+    .mobile-panel a {
+      font-family: "Playfair Display", serif;
+      font-size: 1.75rem;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .mobile-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26,26,26,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      z-index: 999;
+    }
+    body.menu-open .mobile-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 900px) {
+      nav.primary-nav { display: none; }
+      .menu-toggle { display: flex; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--cream);
+      isolation: isolate;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+    .hero-bg img {
+      width: 120%;
+      height: 120%;
+      object-fit: cover;
+      object-position: center;
+      will-change: transform;
+      transform: translate3d(0, var(--parallax, 0px), 0) scale(1.05);
+      filter: brightness(0.72) contrast(1.05);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(160deg, rgba(26,26,26,0.55) 0%, rgba(26,26,26,0.35) 45%, rgba(26,26,26,0.75) 100%);
+    }
+    .hero-inner {
+      max-width: 920px;
+      padding: 8rem 1.5rem 4rem;
+    }
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.75rem);
+      margin: 0 0 1.25rem;
+      font-weight: 500;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: #E5D9C8;
+    }
+    .hero p.lead {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      max-width: 36rem;
+      margin: 0 auto 2.5rem;
+      opacity: 0.92;
+      font-weight: 300;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+
+    /* Sections */
+    section {
+      padding: clamp(4rem, 10vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 1.5rem;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* About */
+    .about-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    .about-photo {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      box-shadow: 0 40px 80px rgba(26,26,26,0.12);
+    }
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-copy p { color: var(--stone); margin: 0 0 1.25rem; }
+    .about-copy p strong { color: var(--charcoal); font-weight: 600; }
+
+    /* Process strip */
+    #process {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+    #process .section-label { color: rgba(245,240,235,0.55); }
+    #process .section-title { color: var(--cream); }
+    .process-scroll {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding: 2rem 0 0.5rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .process-step {
+      flex: 0 0 min(280px, 78vw);
+      scroll-snap-align: start;
+      border: 1px solid rgba(245,240,235,0.15);
+      border-radius: 4px;
+      padding: 1.75rem;
+      background: rgba(255,255,255,0.03);
+    }
+    .process-step span.num {
+      font-family: "Playfair Display", serif;
+      font-size: 2.5rem;
+      opacity: 0.35;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .process-step h4 { margin: 0 0 0.75rem; font-size: 1.15rem; color: #fff; }
+    .process-step p { margin: 0; font-size: 0.95rem; color: rgba(245,240,235,0.75); line-height: 1.55; }
+
+    /* Services */
+    .services-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+    .service-card {
+      background: var(--warm-white);
+      border-radius: 4px;
+      padding: 2rem;
+      border: 1px solid rgba(26,26,26,0.06);
+      box-shadow: 0 20px 50px rgba(26,26,26,0.04);
+    }
+    .service-card h4 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+    .service-card p { margin: 0; color: var(--stone); font-size: 0.98rem; }
+
+    /* Portfolio */
+    #portfolio {
+      background: var(--warm-white);
+    }
+    .portfolio-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 220px;
+      gap: 10px;
+    }
+    @media (min-width: 700px) {
+      .portfolio-grid { grid-auto-rows: 240px; }
+    }
+    .pf-item {
+      position: relative;
+      border-radius: 3px;
+      overflow: hidden;
+      cursor: pointer;
+      grid-column: span 6;
+      grid-row: span 2;
+    }
+    .pf-item:nth-child(3n+1) { grid-column: span 7; }
+    .pf-item:nth-child(3n+2) { grid-column: span 5; }
+    .pf-item:nth-child(5n) { grid-row: span 3; }
+    @media (max-width: 699px) {
+      .pf-item, .pf-item:nth-child(3n+1), .pf-item:nth-child(3n+2) {
+        grid-column: span 12;
+        grid-row: span 2;
+      }
+    }
+    .pf-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.85s var(--ease-out);
+    }
+    .pf-item:hover img { transform: scale(1.06); }
+    .pf-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,26,26,0.82), transparent 55%);
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      transition: opacity 0.45s ease;
+    }
+    .pf-item:hover .pf-overlay { opacity: 1; }
+    .pf-overlay h4 {
+      color: #fff;
+      margin: 0 0 0.35rem;
+      font-size: 1.25rem;
+    }
+    .pf-overlay .btn-mini {
+      align-self: flex-start;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border: 1px solid rgba(245,240,235,0.5);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    /* Testimonials */
+    .testimonial-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+    .quote-slide {
+      display: none;
+      animation: fadeQuote 0.7s ease;
+    }
+    .quote-slide.active { display: block; }
+    @keyframes fadeQuote {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    .quote-slide blockquote {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      line-height: 1.5;
+      color: var(--charcoal);
+    }
+    .quote-slide figcaption {
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .quote-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .quote-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(26,26,26,0.15);
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .quote-dot.active { background: var(--charcoal); transform: scale(1.2); }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    details.faq-item {
+      border-bottom: 1px solid rgba(26,26,26,0.1);
+      padding: 1.25rem 0;
+    }
+    details.faq-item summary {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-family: "DM Sans", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 300;
+      transition: transform 0.35s ease;
+    }
+    details.faq-item[open] summary::after { transform: rotate(45deg); }
+    details.faq-item p {
+      margin: 1rem 0 0;
+      color: var(--stone);
+      font-size: 0.98rem;
+    }
+
+    /* Contact */
+    #contact {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+    }
+    .contact-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    .contact-card {
+      background: var(--warm-white);
+      padding: 2rem;
+      border-radius: 4px;
+      border: 1px solid rgba(26,26,26,0.06);
+    }
+    .contact-card h3 { margin-top: 0; }
+    .contact-lines p { margin: 0.35rem 0; color: var(--stone); }
+    .contact-lines a { color: var(--charcoal); text-decoration: none; font-weight: 500; }
+    .contact-lines a:hover { text-decoration: underline; }
+
+    form.as-form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .field input, .field select, .field textarea {
+      font: inherit;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(26,26,26,0.12);
+      border-radius: 4px;
+      background: #fff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(139,115,85,0.15);
+    }
+    .field textarea { min-height: 140px; resize: vertical; }
+    .field-error {
+      font-size: 0.82rem;
+      color: #9a3b2d;
+      display: none;
+    }
+    .field.is-invalid input,
+    .field.is-invalid select,
+    .field.is-invalid textarea {
+      border-color: #c75a48;
+    }
+    .field.is-invalid .field-error { display: block; }
+
+    .form-status {
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      display: none;
+    }
+    .form-status.ok {
+      display: block;
+      background: rgba(60,120,80,0.12);
+      color: #2d5a3d;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem clamp(1.25rem, 4vw, 3rem);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--stone);
+      border-top: 1px solid rgba(26,26,26,0.08);
+      background: var(--charcoal);
+      color: rgba(245,240,235,0.65);
+    }
+    footer a { color: rgba(245,240,235,0.9); }
+    footer .logo-mark {
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 4000;
+      background: rgba(10,10,10,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox img {
+      max-width: min(1100px, 100%);
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 2px;
+      box-shadow: 0 30px 100px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-caption {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 90%;
+    }
+  </style>
+</head>
+<body>
+  <div id="page-veil" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <div class="mobile-backdrop" id="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-panel" id="mobile-panel" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#testimonials">Principles</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact">Contact</a>
+  </aside>
+
+  <header class="site-header" id="site-header">
+    <a class="logo magnetic-target" href="#">Atelier Soho</a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Work</a>
+      <a href="#faq">FAQs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle magnetic-target" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="hero-bg" id="hero-parallax-wrap">
+        <img
+          id="hero-img"
+          src="../images.squarespace-cdn.com/content/v1/6970f959ec875d09bf83ecce/4b4094b3-77e3-46dc-9aa6-df4495ba676b/637aff234f76a723b8b72e90_220902_DW_13BlairSt_SH03_0028_V2.webp"
+          alt="Interior architectural photograph used on the original Atelier Soho home page"
+          width="2000"
+          height="2500"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-inner reveal">
+        <p class="hero-kicker">Montréal · Custom millwork</p>
+        <h1>Custom <em>Cabinetry</em> Architectural Millwork</h1>
+        <p class="lead">Atelier Soho designs and builds custom cabinetry that fits your space, your style, and your lifestyle. With hands-on service and expert craftsmanship, we make the process simple and deliver results that feel truly made for you.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary magnetic-target" href="#portfolio">View Our Work</a>
+          <a class="btn btn-ghost magnetic-target" href="#contact">Schedule a consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-photo reveal">
+          <img
+            loading="lazy"
+            src="../images.squarespace-cdn.com/content/v1/6513234ecc2ada24fac444f4/e10832b1-1483-4372-8241-4ea41321ebe9/image-asset.jpg"
+            alt="Atelier Soho craftsmanship and interior millwork"
+            width="1388"
+            height="2083"
+            decoding="async"
+          />
+        </div>
+        <div class="about-copy reveal">
+          <p class="section-label">About Us</p>
+          <h2 class="section-title" id="about-title">Quiet rooms, precise lines</h2>
+          <p>Atelier Soho is a custom cabinetry studio dedicated to designing, building, and installing made-to-measure millwork for residential and commercial spaces. We believe cabinetry should feel intentional — seamlessly integrated into the architecture of a space while serving everyday function with precision.</p>
+          <p>Our work blends refined design sensibility with expert craftsmanship. Every project is approached with careful attention to proportion, materiality, and detail. The result is cabinetry that feels timeless, clean, and built to last.</p>
+          <p>We collaborate closely with homeowners, interior designers, architects, and builders to deliver tailored solutions from concept to installation. With a fully managed process, clear communication, and reliable timelines, we <strong>make the experience as smooth as the finished product</strong>.</p>
+        </div>
+      </div>
+      <div style="max-width:720px;margin:4rem auto 0;text-align:center" class="reveal">
+        <p class="section-label">Our Philosophy</p>
+        <h3 class="section-title" style="font-size:1.75rem">Great cabinetry is quiet</h3>
+        <p style="color:var(--stone);margin:0">We believe great cabinetry is quiet. It doesn’t compete for attention; it elevates the space around it. Through minimal forms, thoughtful layouts, and premium materials, we create millwork that feels effortless and enduring.</p>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-title">
+      <p class="section-label reveal">Our Process</p>
+      <h2 class="section-title reveal" id="process-title">From first conversation to installation</h2>
+      <div class="process-scroll reveal" tabindex="0" aria-label="Horizontal process steps">
+        <article class="process-step">
+          <span class="num">01</span>
+          <h4>Consultation</h4>
+          <p>We begin with an in-depth discussion to understand your space, objectives, and design preferences.</p>
+        </article>
+        <article class="process-step">
+          <span class="num">02</span>
+          <h4>Design &amp; Material Selection</h4>
+          <p>We develop detailed layouts and guide you through material and finish selections.</p>
+        </article>
+        <article class="process-step">
+          <span class="num">03</span>
+          <h4>Fabrication</h4>
+          <p>Your cabinetry is built with precision in our workshop using premium materials and advanced manufacturing.</p>
+        </article>
+        <article class="process-step">
+          <span class="num">04</span>
+          <h4>Installation</h4>
+          <p>Our team handles delivery and installation, ensuring a flawless final result.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <p class="section-label reveal" style="text-align:center">What We Do</p>
+      <h2 class="section-title reveal" id="services-title" style="text-align:center">Our Services</h2>
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <h4>Custom Kitchens</h4>
+          <p>We design and build custom kitchen cabinetry that balances refined aesthetics with everyday function. Layouts are crafted for flow and storage, while materials and finishes are chosen to complement your space.</p>
+        </article>
+        <article class="service-card reveal">
+          <h4>Walk-In Closets</h4>
+          <p>Closet systems designed around your lifestyle. From wardrobe organization to integrated lighting and accessories, each closet is crafted to feel effortless, elegant, and personal.</p>
+        </article>
+        <article class="service-card reveal">
+          <h4>Bathroom Vanities</h4>
+          <p>Custom vanities that balance clean design with durable materials. Built for moisture resistance, smart storage, and visual simplicity.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="portfolio" aria-labelledby="portfolio-title">
+      <p class="section-label reveal">Selected projects</p>
+      <h2 class="section-title reveal" id="portfolio-title">Our Work</h2>
+      <p class="reveal" style="max-width:560px;color:var(--stone);margin:-0.5rem 0 2rem">Have a project in mind? Contact us to schedule a consultation and begin designing your space.</p>
+      <div class="portfolio-grid">
+        <button type="button" class="pf-item reveal magnetic-target" data-caption="Blair Street residence — hero interior from Atelier Soho">
+          <img loading="lazy" decoding="async" src="../images.squarespace-cdn.com/content/v1/6970f959ec875d09bf83ecce/4b4094b3-77e3-46dc-9aa6-df4495ba676b/637aff234f76a723b8b72e90_220902_DW_13BlairSt_SH03_0028_V2.webp" alt="Blair Street interior" width="2000" height="2500" />
+          <span class="pf-overlay"><h4>Blair Street</h4><span class="btn-mini">View</span></span>
+        </button>
+        <button type="button" class="pf-item reveal magnetic-target" data-caption="Minimal Luxury Kitchen Interior">
+          <img loading="lazy" decoding="async" src="../images.squarespace-cdn.com/content/v1/6513234ecc2ada24fac444f4/e7c3c4c0-d4a0-4012-932b-4968bec76db9/image-asset.jpg" alt="Minimal luxury kitchen interior" width="3500" height="3500" />
+          <span class="pf-overlay"><h4>Minimal Luxury Kitchen</h4><span class="btn-mini">View</span></span>
+        </button>
+        <button type="button" class="pf-item reveal magnetic-target" data-caption="A closer look at the details that define the space. Soft textures, precise lines, and materials that speak with intention.">
+          <img loading="lazy" decoding="async" src="../images.squarespace-cdn.com/content/v1/6970f959ec875d09bf83ecce/1773793193926-F9XR10OAW7CYOJ5BE5MH/image-asset.jpg" alt="Interior detail study" width="1792" height="2560" />
+          <span class="pf-overlay"><h4>Material &amp; Detail</h4><span class="btn-mini">View</span></span>
+        </button>
+        <button type="button" class="pf-item reveal magnetic-target" data-caption="Residential kitchen concept">
+          <img loading="lazy" decoding="async" src="../images.squarespace-cdn.com/content/v1/6970f959ec875d09bf83ecce/d638e7e7-a046-485d-bed4-9bc276989a82/ChatGPT%2bImage%2bJan%2b26%2c%2b2026%2c%2b05_10_51%2bPM.png" alt="Kitchen interior visualization" width="1536" height="1024" />
+          <span class="pf-overlay"><h4>Kitchen Study I</h4><span class="btn-mini">View</span></span>
+        </button>
+        <button type="button" class="pf-item reveal magnetic-target" data-caption="Living space millwork">
+          <img loading="lazy" decoding="async" src="../images.squarespace-cdn.com/content/v1/6970f959ec875d09bf83ecce/1ca0254f-3ec4-4750-9bbc-3c667f9f67ae/ChatGPT%2bImage%2bJan%2b26%2c%2b2026%2c%2b05_13_28%2bPM.png" alt="Living space millwork" width="1536" height="1024" />
+          <span class="pf-overlay"><h4>Living Space Millwork</h4><span class="btn-mini">View</span></span>
+        </button>
+        <button type="button" class="pf-item reveal magnetic-target" data-caption="Custom kitchen cabinetry — service imagery">
+          <img loading="lazy" decoding="async" src="../images.squarespace-cdn.com/content/v1/6970f959ec875d09bf83ecce/20fa3794-826c-4afa-87a4-3bc24916f070/ChatGPT%2bImage%2bJan%2b26%2c%2b2026%2c%2b05_06_40%2bPM.png" alt="Custom kitchens" width="1536" height="1024" />
+          <span class="pf-overlay"><h4>Custom Kitchens</h4><span class="btn-mini">View</span></span>
+        </button>
+        <button type="button" class="pf-item reveal magnetic-target" data-caption="Walk-in closet systems">
+          <img loading="lazy" decoding="async" src="../images.squarespace-cdn.com/content/v1/6970f959ec875d09bf83ecce/01eb7c75-30a2-482b-b4ae-93e54aba44f0/ChatGPT%2bImage%2bJan%2b26%2c%2b2026%2c%2b05_07_31%2bPM.png" alt="Walk-in closet" width="1536" height="1024" />
+          <span class="pf-overlay"><h4>Dressing Room</h4><span class="btn-mini">View</span></span>
+        </button>
+        <button type="button" class="pf-item reveal magnetic-target" data-caption="Bathroom vanity design">
+          <img loading="lazy" decoding="async" src="../images.squarespace-cdn.com/content/v1/6970f959ec875d09bf83ecce/d8befed8-34c5-44a2-b61c-4238765fead1/ChatGPT%2bImage%2bJan%2b26%2c%2b2026%2c%2b05_08_50%2bPM.png" alt="Bathroom vanity" width="1536" height="1024" />
+          <span class="pf-overlay"><h4>Primary Bath</h4><span class="btn-mini">View</span></span>
+        </button>
+        <button type="button" class="pf-item reveal magnetic-target" data-caption="Atelier Soho mark">
+          <img loading="lazy" decoding="async" src="../images.squarespace-cdn.com/content/v1/6970f959ec875d09bf83ecce/57ed8a1a-fc11-4100-946b-b97292fafd7d/SOHO-1.png" alt="Atelier Soho logo tile" width="480" height="480" />
+          <span class="pf-overlay"><h4>Atelier Soho</h4><span class="btn-mini">View</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="testimonials" aria-labelledby="testimonials-title">
+      <p class="section-label reveal" style="text-align:center">In the studio’s words</p>
+      <h2 class="section-title reveal" id="testimonials-title" style="text-align:center">Principles we stand behind</h2>
+      <div class="testimonial-wrap reveal">
+        <figure class="quote-slide active" data-index="0">
+          <blockquote>“We believe great cabinetry is quiet. It doesn’t compete for attention; it elevates the space around it.”</blockquote>
+          <figcaption>Our Philosophy · Atelier Soho</figcaption>
+        </figure>
+        <figure class="quote-slide" data-index="1">
+          <blockquote>“We make the experience as smooth as the finished product.”</blockquote>
+          <figcaption>About our process · Atelier Soho</figcaption>
+        </figure>
+        <figure class="quote-slide" data-index="2">
+          <blockquote>“Every project is designed and built to fit your space, style, and functional needs. From kitchens and closets to built-ins and vanities, all cabinetry is made-to-measure.”</blockquote>
+          <figcaption>From our FAQs · Atelier Soho</figcaption>
+        </figure>
+        <div class="quote-nav" role="tablist" aria-label="Quote carousel">
+          <button type="button" class="quote-dot active" aria-label="Slide 1" data-go="0"></button>
+          <button type="button" class="quote-dot" aria-label="Slide 2" data-go="1"></button>
+          <button type="button" class="quote-dot" aria-label="Slide 3" data-go="2"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <p class="section-label reveal">Questions</p>
+      <h2 class="section-title reveal" id="faq-title">FAQs</h2>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>Do you offer fully custom cabinetry?</summary>
+          <p>Yes. Every project is designed and built to fit your space, style, and functional needs. From kitchens and closets to built-ins and vanities, all cabinetry is made-to-measure.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Can you work with my designer or contractor?</summary>
+          <p>Absolutely. We collaborate closely with homeowners, interior designers, and builders to ensure a smooth process from concept to installation.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>What is your typical project timeline?</summary>
+          <p>Timelines vary based on project scope, but most custom cabinetry projects are completed within 6–10 weeks from design approval to installation.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Do you offer in-home consultations?</summary>
+          <p>Yes. We begin with a consultation to understand your space, needs, and vision, followed by design development and material selection.</p>
+        </details>
+      </div>
+      <p class="reveal" style="text-align:center;margin-top:2.5rem;font-size:1.1rem">
+        Follow us on <a href="https://www.instagram.com/latelier_soho/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <p class="section-label">Contact</p>
+          <h3 class="section-title" id="contact-title" style="font-size:1.75rem">Let’s Work Together</h3>
+          <div class="contact-lines">
+            <p><a href="mailto:info@ateliersoho.ca">info@ateliersoho.ca</a></p>
+            <p><a href="tel:+15149946957">(514) 994-6957</a></p>
+            <p>Montréal, Québec — consultations by appointment</p>
+            <p><a href="https://www.instagram.com/latelier_soho/" target="_blank" rel="noopener noreferrer">Instagram · @latelier_soho</a></p>
+          </div>
+          <div style="margin-top:2rem;border-radius:4px;overflow:hidden;aspect-ratio:4/5;max-height:280px">
+            <img loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" src="../images.squarespace-cdn.com/content/v1/5ec321c2af33de48734cc929/87f9438b-921c-4fcf-88bd-2cf68c6eb275/imgg-demo-xk2iGDRi.jpg" alt="" width="1792" height="2560" />
+          </div>
+        </div>
+        <div class="contact-card reveal">
+          <h3 style="margin-top:0;font-size:1.35rem">Send a note</h3>
+          <p style="color:var(--stone);margin-top:0">Tell us about your space. We read every message and reply within a few business days.</p>
+          <form class="as-form" id="contact-form" novalidate>
+            <div class="field" id="field-name">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" />
+              <span class="field-error" role="alert">Please add your name so we know who we’re speaking with.</span>
+            </div>
+            <div class="field" id="field-email">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" />
+              <span class="field-error" role="alert">We need a valid email address (for example, name@domain.com).</span>
+            </div>
+            <div class="field" id="field-type">
+              <label for="project-type">Project type</label>
+              <select id="project-type" name="project-type">
+                <option value="">Select…</option>
+                <option>Kitchen</option>
+                <option>Closet / dressing room</option>
+                <option>Bathroom vanity</option>
+                <option>Built-ins / other millwork</option>
+                <option>Commercial</option>
+              </select>
+              <span class="field-error" role="alert">Please choose the option that best describes your project.</span>
+            </div>
+            <div class="field" id="field-message">
+              <label for="message">Message</label>
+              <textarea id="message" name="message"></textarea>
+              <span class="field-error" role="alert">A short message helps us understand scope and timeline — even a few sentences is perfect.</span>
+            </div>
+            <button class="btn btn-primary magnetic-target" type="submit">Send message</button>
+            <p class="form-status ok" id="form-success" role="status">Thank you — your note is ready to send. Connect this form to your email service when you deploy; for now this is a front-end demo only.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="logo-mark">Atelier Soho</span>
+    <p>Custom cabinetry &amp; architectural millwork · <a href="https://www.ateliersoho.ca">www.ateliersoho.ca</a></p>
+    <p style="margin-top:1rem;font-size:0.75rem;opacity:0.75">Images and copy sourced from the mirrored Atelier Soho site archive. Open this file from inside <code style="font-size:inherit">www.ateliersoho.ca</code> so <code style="font-size:inherit">../images.squarespace-cdn.com/</code> paths resolve.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+    <img id="lightbox-img" alt="" />
+    <p class="lightbox-caption" id="lightbox-cap"></p>
+  </div>
+
+  <script>
+    (function () {
+      var veil = document.getElementById("page-veil");
+      window.addEventListener("load", function () {
+        veil.classList.add("is-hidden");
+        setTimeout(function () { veil.remove(); }, 1000);
+      });
+
+      /* Scroll progress */
+      var bar = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", function () {
+        var h = document.documentElement;
+        var st = h.scrollTop || document.body.scrollTop;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = max > 0 ? (st / max * 100).toFixed(2) + "%" : "0%";
+      }, { passive: true });
+
+      /* Header hide on scroll down */
+      var lastY = 0;
+      var header = document.getElementById("site-header");
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY || 0;
+        header.classList.toggle("is-scrolled", y > 40);
+        if (y < 80) {
+          header.classList.remove("nav-hidden");
+        } else if (y > lastY + 6) {
+          header.classList.add("nav-hidden");
+        } else if (y < lastY - 6) {
+          header.classList.remove("nav-hidden");
+        }
+        lastY = y;
+      }, { passive: true });
+
+      /* Hero parallax */
+      var heroImg = document.querySelector("#hero-parallax-wrap img");
+      window.addEventListener("scroll", function () {
+        if (!heroImg) return;
+        var rect = document.querySelector(".hero").getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, 1 - rect.bottom / (window.innerHeight + rect.height)));
+        heroImg.style.setProperty("--parallax", (p * 80 - 40).toFixed(1) + "px");
+      }, { passive: true });
+
+      /* Intersection Observer reveals */
+      var reveals = document.querySelectorAll(".reveal");
+      var io = new IntersectionObserver(
+        function (ents) {
+          ents.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      );
+      reveals.forEach(function (el) { io.observe(el); });
+
+      /* Magnetic cursor (fine pointers only) */
+      if (window.matchMedia("(pointer:fine)").matches) {
+        var dot = document.querySelector(".cursor-dot");
+        var ring = document.querySelector(".cursor-ring");
+        var mx = 0, my = 0, rx = -100, ry = -100, rmx = -100, rmy = -100;
+        window.addEventListener("mousemove", function (e) {
+          mx = e.clientX;
+          my = e.clientY;
+        });
+        function tick() {
+          rx += (mx - rx) * 0.55;
+          ry += (my - ry) * 0.55;
+          rmx += (mx - rmx) * 0.12;
+          rmy += (my - rmy) * 0.12;
+          var dx = mx - rmx, dy = my - rmy;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          var s = 1 + Math.min(0.35, dist * 0.002);
+          dot.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+          ring.style.setProperty("--rx", rmx + "px");
+          ring.style.setProperty("--ry", rmy + "px");
+          ring.style.transform = "translate3d(" + rmx + "px," + rmy + "px,0) scale(" + s + ")";
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        document.querySelectorAll(".magnetic-target, .pf-item, a, button, summary").forEach(function (el) {
+          el.addEventListener("mouseenter", function () { document.body.classList.add("is-magnetic"); });
+          el.addEventListener("mouseleave", function () { document.body.classList.remove("is-magnetic"); });
+        });
+      }
+
+      /* Mobile menu */
+      var toggle = document.getElementById("menu-toggle");
+      var backdrop = document.getElementById("mobile-backdrop");
+      function setMenu(open) {
+        document.body.classList.toggle("menu-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+      toggle.addEventListener("click", function () {
+        setMenu(!document.body.classList.contains("menu-open"));
+      });
+      backdrop.addEventListener("click", function () { setMenu(false); });
+      document.getElementById("mobile-panel").querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { setMenu(false); });
+      });
+
+      /* Lightbox */
+      var lb = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbCap = document.getElementById("lightbox-cap");
+      document.querySelectorAll(".pf-item").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var im = btn.querySelector("img");
+          lbImg.src = im.getAttribute("src");
+          lbImg.alt = im.getAttribute("alt") || "";
+          lbCap.textContent = btn.getAttribute("data-caption") || "";
+          lb.hidden = false;
+          requestAnimationFrame(function () { lb.classList.add("is-open"); });
+          document.body.style.overflow = "hidden";
+        });
+      });
+      function closeLb() {
+        lb.classList.remove("is-open");
+        document.body.style.overflow = "";
+        setTimeout(function () { lb.hidden = true; lbImg.removeAttribute("src"); }, 400);
+      }
+      document.getElementById("lightbox-close").addEventListener("click", closeLb);
+      lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lb.classList.contains("is-open")) closeLb();
+      });
+
+      /* Quotes carousel */
+      var slides = Array.prototype.slice.call(document.querySelectorAll(".quote-slide"));
+      var dots = Array.prototype.slice.call(document.querySelectorAll(".quote-dot"));
+      var cur = 0, timer;
+      function show(i) {
+        cur = (i + slides.length) % slides.length;
+        slides.forEach(function (s, j) { s.classList.toggle("active", j === cur); });
+        dots.forEach(function (d, j) { d.classList.toggle("active", j === cur); });
+      }
+      function auto() {
+        clearInterval(timer);
+        timer = setInterval(function () { show(cur + 1); }, 7000);
+      }
+      dots.forEach(function (d) {
+        d.addEventListener("click", function () {
+          show(parseInt(d.getAttribute("data-go"), 10));
+          auto();
+        });
+      });
+      auto();
+
+      /* Form validation */
+      var form = document.getElementById("contact-form");
+      var ok = document.getElementById("form-success");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        ok.classList.remove("ok");
+        var valid = true;
+        function checkField(id, test) {
+          var wrap = document.getElementById(id);
+          var pass = test();
+          wrap.classList.toggle("is-invalid", !pass);
+          if (!pass) valid = false;
+        }
+        checkField("field-name", function () { return form.name.value.trim().length >= 2; });
+        checkField("field-email", function () {
+          var v = form.email.value.trim();
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        });
+        checkField("field-type", function () { return !!form["project-type"].value; });
+        checkField("field-message", function () { return form.message.value.trim().length >= 12; });
+        if (valid) {
+          ok.classList.add("ok");
+          form.reset();
+        }
+      });
+
+      /* Smooth section transition hint: fade main on hash change */
+      window.addEventListener("hashchange", function () {
+        var m = document.getElementById("main");
+        m.style.opacity = "0.88";
+        setTimeout(function () { m.style.opacity = "1"; }, 180);
+      });
+      var main = document.getElementById("main");
+      main.style.transition = "opacity 0.35s ease";
+    })();
+  </script>
+</body>
+</html>
